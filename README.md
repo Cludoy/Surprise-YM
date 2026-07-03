@@ -2,13 +2,6 @@
 
 A one-page birthday site for Youssef Mokhtar, built like a film shoot: a clapperboard hero, a screenplay-style act structure, a filmography of his real projects, a Nolan trivia round, and a closing message.
 
-## Before you publish — 2 things to change
-
-1. **Your name.** Open `index.html`, search for `[Your Name]`, and replace it with your actual name (it's in the sign-off at the end of the Epilogue section).
-2. **The photo.** `assets/cousins.jpg` is the photo you uploaded. Swap in a different image any time by replacing that file (keep the filename, or update the `src` in `index.html`).
-
-Everything else — the short film link, the "Are You Ok?" link, the FSU Football credit, the trivia questions, the birthday message — is already filled in with his real details. Feel free to edit any of the copy directly in `index.html`; it's plain text in the HTML, no build step required.
-
 ## Deploying to GitHub Pages
 
 1. Create a new repository on GitHub (public repos get free Pages hosting).

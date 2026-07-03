@@ -49,6 +49,22 @@ a { color: inherit; }
 }
 
 /* ============================================================
+   CAMERA VIGNETTE — applied to body for cinematic framing
+   ============================================================ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+}
+
+/* ============================================================
    SHARED TYPE ELEMENTS
    ============================================================ */
 .slug {
@@ -91,6 +107,25 @@ a { color: inherit; }
   gap: 30px;
   padding: 60px 20px;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle top-down light cone on hero */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140%;
+  height: 70%;
+  background: radial-gradient(
+    ellipse at top center,
+    rgba(201, 162, 39, 0.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
 }
 
 .clapperboard {
@@ -200,6 +235,131 @@ a { color: inherit; }
 }
 
 /* ============================================================
+   SCENE TRANSITIONS — cinematic dividers between sections
+   ============================================================ */
+.scene-transition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 24px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.cut-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 162, 39, 0.35) 30%,
+    rgba(201, 162, 39, 0.35) 70%,
+    transparent 100%
+  );
+}
+
+.cut-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.65;
+  white-space: nowrap;
+}
+
+/* Film strip divider (perforations on the sides) */
+.film-strip-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  padding: 14px 0;
+  position: relative;
+}
+.film-strip-divider::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(110, 140, 160, 0.2) 20%,
+    rgba(110, 140, 160, 0.2) 80%,
+    transparent 100%
+  );
+}
+.perf {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(110, 140, 160, 0.25);
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   SPOTLIGHT / LIGHTING ELEMENTS — ambient set lighting
+   ============================================================ */
+.spotlight {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(120px);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.visible .spotlight {
+  opacity: 1;
+}
+
+.spotlight--warm {
+  top: -10%;
+  right: -15%;
+  background: radial-gradient(
+    circle,
+    rgba(201, 162, 39, 0.08) 0%,
+    rgba(201, 162, 39, 0.03) 40%,
+    transparent 70%
+  );
+}
+
+.spotlight--cool {
+  top: -5%;
+  left: -15%;
+  background: radial-gradient(
+    circle,
+    rgba(110, 140, 160, 0.1) 0%,
+    rgba(110, 140, 160, 0.04) 40%,
+    transparent 70%
+  );
+}
+
+.spotlight--gold {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(
+    circle,
+    rgba(201, 162, 39, 0.06) 0%,
+    rgba(201, 162, 39, 0.02) 40%,
+    transparent 65%
+  );
+}
+
+/* ============================================================
    ACTS / LAYOUT
    ============================================================ */
 main { overflow-x: hidden; }
@@ -208,6 +368,34 @@ main { overflow-x: hidden; }
   max-width: 920px;
   margin: 0 auto;
   padding: 90px 24px;
+  position: relative;
+  overflow: visible;
+}
+
+/* Subtle side-glow on each act: like a studio practical light */
+.act::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40px;
+  width: 3px;
+  height: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--gold) 30%,
+    var(--gold) 70%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: height 1.2s ease 0.3s, opacity 0.8s ease 0.3s;
+  border-radius: 3px;
+  box-shadow: 0 0 12px rgba(201, 162, 39, 0.3);
+}
+
+.act.visible::after {
+  height: 100%;
+  opacity: 0.5;
 }
 
 .act1-grid {
@@ -233,6 +421,11 @@ main { overflow-x: hidden; }
   border: 1px solid rgba(237, 234, 226, 0.08);
   padding: 22px 14px 44px;
   border-radius: 4px;
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+.photo-card:hover {
+  transform: rotate(-1deg) scale(1.02);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
 }
 .photo-card::before,
 .photo-card::after {
@@ -254,6 +447,10 @@ main { overflow-x: hidden; }
   width: 100%;
   border-radius: 2px;
   filter: grayscale(12%) contrast(1.06) brightness(0.96);
+  transition: filter 0.5s ease;
+}
+.photo-card:hover img {
+  filter: grayscale(0%) contrast(1.08) brightness(1);
 }
 .photo-card figcaption {
   font-family: var(--font-mono);
@@ -268,8 +465,8 @@ main { overflow-x: hidden; }
 /* ---- credits / filmography ---- */
 .credits-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
 }
 .credit-card {
   display: flex;
@@ -277,16 +474,24 @@ main { overflow-x: hidden; }
   gap: 10px;
   background: var(--panel);
   border: 1px solid rgba(237, 234, 226, 0.1);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 26px 24px;
   text-decoration: none;
   color: var(--paper);
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 .credit-card:hover,
-.credit-card:focus-visible { transform: translateY(-4px); border-color: var(--gold); }
+.credit-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 32px rgba(201, 162, 39, 0.12);
+}
 .credit-card--static { cursor: default; }
-.credit-card--static:hover { transform: none; border-color: rgba(237, 234, 226, 0.1); }
+.credit-card--static:hover {
+  transform: none;
+  border-color: rgba(237, 234, 226, 0.1);
+  box-shadow: none;
+}
 .credit-role {
   font-family: var(--font-mono);
   text-transform: uppercase;
@@ -294,13 +499,76 @@ main { overflow-x: hidden; }
   letter-spacing: 0.12em;
   color: var(--gold);
 }
-.credit-title { font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; line-height: 1.3; }
+.credit-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.12rem;
+  line-height: 1.3;
+}
+
+/* Instagram embed area */
+.credit-embed {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 420px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(237, 234, 226, 0.06);
+  margin: 6px 0;
+}
+.credit-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.credit-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--frost);
+  text-decoration: none;
+  margin-top: auto;
+  padding-top: 6px;
+  transition: color 0.25s ease;
+  display: inline-block;
+}
+.credit-link:hover {
+  color: var(--gold);
+}
+
 .credit-cta {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--frost);
   margin-top: auto;
   padding-top: 6px;
+}
+
+/* "Currently in production" badge with live pulse */
+.credit-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--frost);
+  margin-top: auto;
+  padding-top: 6px;
+}
+.badge-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tape);
+  box-shadow: 0 0 6px rgba(166, 58, 46, 0.6);
+  animation: livePulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes livePulse {
+  0%, 100% { opacity: 0.4; box-shadow: 0 0 4px rgba(166, 58, 46, 0.3); }
+  50% { opacity: 1; box-shadow: 0 0 12px rgba(166, 58, 46, 0.7); }
 }
 
 /* ---- quiz ---- */
@@ -339,11 +607,29 @@ main { overflow-x: hidden; }
   font-family: var(--font-body);
   font-size: 1rem;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
 }
-.quiz-option:hover:not(:disabled) { border-color: var(--gold); }
-.quiz-option.correct { border-color: var(--green); background: rgba(76, 140, 107, 0.15); }
-.quiz-option.incorrect { border-color: var(--tape); background: rgba(166, 58, 46, 0.15); }
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--gold);
+  transform: translateX(4px);
+}
+.quiz-option.correct {
+  border-color: var(--green);
+  background: rgba(76, 140, 107, 0.15);
+  transform: translateX(4px);
+}
+.quiz-option.incorrect {
+  border-color: var(--tape);
+  background: rgba(166, 58, 46, 0.15);
+  animation: shake 0.4s ease;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
 .quiz-option:disabled { cursor: default; opacity: 0.9; }
 .quiz-next,
 .quiz-restart {
@@ -359,9 +645,13 @@ main { overflow-x: hidden; }
   padding: 13px 22px;
   border-radius: 4px;
   cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
 }
 .quiz-next:hover,
-.quiz-restart:hover { filter: brightness(1.08); }
+.quiz-restart:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
 .quiz-result-score {
   font-family: var(--font-display);
   font-weight: 700;
@@ -395,6 +685,11 @@ main { overflow-x: hidden; }
   color: var(--frost);
   margin-top: 64px;
   font-size: 0.72rem;
+  animation: fadeOutPulse 3s ease-in-out infinite;
+}
+@keyframes fadeOutPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
 }
 
 footer.credits-roll {
@@ -406,17 +701,42 @@ footer.credits-roll {
   text-transform: uppercase;
   color: var(--frost);
   border-top: 1px solid rgba(237, 234, 226, 0.08);
+  position: relative;
+}
+/* Final gradient glow above footer */
+footer.credits-roll::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(
+    to top,
+    rgba(11, 12, 15, 0) 0%,
+    rgba(11, 12, 15, 0) 100%
+  );
+  pointer-events: none;
 }
 
 /* ============================================================
-   SCROLL REVEAL
+   SCROLL REVEAL — enhanced with depth
    ============================================================ */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(32px) scale(0.98);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Stagger children in credits grid */
+.credits-grid .reveal:nth-child(1) { transition-delay: 0s; }
+.credits-grid .reveal:nth-child(2) { transition-delay: 0.15s; }
+.credits-grid .reveal:nth-child(3) { transition-delay: 0.3s; }
 
 /* ============================================================
    RESPONSIVE
@@ -424,6 +744,9 @@ footer.credits-roll {
 @media (max-width: 760px) {
   .act1-grid { grid-template-columns: 1fr; gap: 36px; }
   .act { padding: 70px 20px; }
+  .act::after { left: -20px; }
+  .spotlight { width: 350px; height: 350px; }
+  .credit-embed { aspect-ratio: 1 / 1; max-height: 360px; }
 }
 
 /* ============================================================
@@ -435,4 +758,10 @@ footer.credits-roll {
   .clap-top { transition: none; }
   .tap-hint { animation: none; }
   .action-flash.show { animation: none; opacity: 0; }
+  .badge-pulse { animation: none; opacity: 1; }
+  .fade-out { animation: none; opacity: 0.6; }
+  .photo-card { transition: none; }
+  .quiz-option.incorrect { animation: none; }
+  .act::after { transition: none; height: 100%; opacity: 0.5; }
+  .spotlight { opacity: 1; transition: none; }
 }
